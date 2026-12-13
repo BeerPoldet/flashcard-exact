@@ -31,6 +31,7 @@ pub(crate) fn outcome(outcome: &Outcome) -> String {
 pub(crate) fn result(source: &str, result: &Result<Answer, DataError>) -> String {
   match result {
     Ok(Answer::Now(_)) if source.starts_with("load") => "Now(page)".into(),
+    Ok(Answer::Now(_)) if source == "createFlashcard" => "Now(card)".into(),
     Ok(Answer::Now(value)) => format!("Now({value:?})"),
     Ok(Answer::Later(request)) => {
       let url = request.url.split('?').next().unwrap_or_default();
