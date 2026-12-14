@@ -1,27 +1,19 @@
-test "the greeting loads"
-  expect tree has "root"
-  expect text "greeting" == "Hello from Flashcard Exact."
+// Signed-in screens need a kept session, which an authored test cannot seed:
+// they are checked by hand on the simulator.
 
-test "the plus button opens the sheet, close dismisses it"
-  tap "add"
+test "signed out, it shows the sign-in screen and loads no cards"
+  clock + 1
+  clock data
   clock settle
-  type "title" "Trait"
-  type "body" "Shared behaviour."
-  expect state draftTitle == "Trait"
-  expect state draftBody == "Shared behaviour."
-  tap "close"
-  clock settle
-  expect tree missing "title"
+  expect tree has "google-sign-in"
+  expect tree missing "list"
+  expect state signInError == ""
 
-test "save adds the card and closes the sheet"
-  tap "add"
+test "on the web, sign-in says it isn't available" on web
+  clock data
   clock settle
-  expect disabled "save"
-  type "title" "Trait"
-  expect disabled "save"
-  type "body" "Shared behaviour."
-  expect enabled "save"
-  tap "save"
+  tap "google-sign-in"
+  clock data
   clock settle
-  expect tree missing "title"
-  expect tree has "card-3"
+  expect text "sign-in-error" == "Google sign-in isn't available here."
+  expect tree missing "list"
